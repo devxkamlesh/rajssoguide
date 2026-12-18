@@ -1,46 +1,33 @@
-# Astro Starter Kit: Basics
+# rajssoidguide.in
 
-```sh
-npm create astro@latest -- --template basics
+Independent guide to the Rajasthan SSO ID portal. Static Astro + Tailwind site, deployed to Cloudflare Workers (static assets).
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs dist/
+npm run deploy   # build + wrangler deploy (Worker "rajssoguide", serves rajssoidguide.in)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Pages and target keywords
 
-## 🚀 Project Structure
+| URL | Primary keyword | Supporting |
+|---|---|---|
+| `/` | sso id | rajsso, sso id portal, sso raj, my sso id |
+| `/sso-id-login/` | sso id login | log in sso id, sso id sign in |
+| `/sso-id-registration/` | sso id registration | making sso id, new sso id, sign up sso id |
+| `/forgot-sso-id/` | forgot sso id | find sso id, check sso id, sso password reset |
+| `/contact/` | sso id helpdesk | rajsso helpdesk, sso id customer care number |
 
-Inside of your Astro project, you'll see the following folders and files:
+One primary keyword per page; don't make two pages compete for the same term.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Content rules
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Every fact must be checkable on sso.rajasthan.gov.in. If it can't be verified, leave it out.
+- Update `SITE.lastChecked` / `lastCheckedLabel` in `src/data/site.ts` after re-checking the portal.
+- District helpdesk numbers live in `src/data/site.ts` (`DISTRICT_HELPDESKS`), copied from https://sso.rajasthan.gov.in/helpdesk.
+- Never add a form that asks for SSO ID, password, OTP, Aadhaar or Jan Aadhaar numbers.
+- All internal links end with `/` (the site uses `trailingSlash: "always"`).
+- Old URLs are redirected in `public/_redirects`.

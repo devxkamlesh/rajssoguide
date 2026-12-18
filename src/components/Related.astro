@@ -1,0 +1,28 @@
+---
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const all = [
+  { href: "/", title: "What is SSO ID?", text: "What the Rajasthan SSO ID is and what you can do with it." },
+  { href: "/sso-id-login/", title: "SSO ID login", text: "Sign in step by step and fix common login errors." },
+  { href: "/sso-id-registration/", title: "New SSO ID registration", text: "Make an SSO ID with Jan Aadhaar or Google." },
+  { href: "/forgot-sso-id/", title: "Forgot SSO ID or password", text: "Get your SSOID back by SMS or reset your password." },
+  { href: "/contact/", title: "SSO ID helpdesk", text: "District helpdesk numbers and emails from the official list." },
+];
+const items = all.filter((i) => i.href !== current).slice(0, 4);
+---
+
+<section class="wrap mt-16" aria-labelledby="related-heading">
+  <h2 id="related-heading" class="text-xl font-bold">More SSO ID guides</h2>
+  <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+    {items.map((i) => (
+      <li>
+        <a href={i.href} class="block h-full rounded-xl border border-line bg-card p-5 transition-colors hover:border-brand">
+          <span class="font-semibold text-ink">{i.title} →</span>
+          <span class="mt-1 block text-sm leading-6">{i.text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

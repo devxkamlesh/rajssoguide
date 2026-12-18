@@ -1,150 +1,121 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import HelpdeskCard from "../components/HelpdeskCard.astro";
-import JsonLd from "../components/JsonLd.astro";
-import { SITE } from "../data/site";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Callout from "../components/Callout.astro";
+import Faq from "../components/Faq.astro";
+import Related from "../components/Related.astro";
+import { SITE, OFFICIAL, DISTRICT_HELPDESKS, type Faq as FaqItem } from "../data/site";
+import { graph, breadcrumbs, faqPage } from "../data/schema";
 
-const pageTitle = "Contact Official Helpdesk & Editorial Team — SSO Rajasthan";
-const pageDescription =
-  "Official phone numbers, email addresses, and support desks for Rajasthan SSO ID (sso.rajasthan.gov.in), plus editorial feedback for RajSSO Guide.";
-const breadcrumbs = [{ name: "Contact & Support", url: `${SITE.url}/contact` }];
+const path = "/contact/";
+const title = "SSO ID Helpdesk & Customer Care Number: District-wise List";
+const description =
+  "SSO ID helpdesk and customer care numbers with emails for every Rajasthan district, from the official sso.rajasthan.gov.in helpdesk list.";
+const h1 = "SSO ID helpdesk numbers for every district";
+
+const crumbs = [
+  { name: "SSO ID", path: "/" },
+  { name: "SSO ID helpdesk", path },
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: "What is the SSO ID customer care number?",
+    a: "There is a separate RajSSO helpdesk for each district. For example, Jaipur's number is 0141-2928239 and Udaipur's is 0141-2929240. The table on this page lists every district, taken from the official helpdesk page at sso.rajasthan.gov.in/helpdesk.",
+  },
+  {
+    q: "What is the SSO ID helpdesk email?",
+    a: "Each district has its own address in the format sso.<district>@rajasthan.gov.in, for example sso.jaipur@rajasthan.gov.in. Find yours in the table above.",
+  },
+  {
+    q: "Can the helpdesk tell me my password?",
+    a: "No helpdesk will tell you your password. You can reset it yourself by sending RJ SSO PASSWORD to 9223166166 or using the Forgot Password page.",
+  },
+  {
+    q: "Can rajssoidguide.in fix my SSO ID?",
+    a: "No. We are an independent guide and have no access to the SSO system. Contact your district RajSSO helpdesk for account problems.",
+  },
+];
+
+const schema = graph(
+  {
+    "@type": "ContactPage",
+    "@id": `${SITE.url}${path}#webpage`,
+    url: `${SITE.url}${path}`,
+    name: title,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    dateModified: SITE.lastChecked,
+  },
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+);
 ---
 
-<Layout title={pageTitle} description={pageDescription} canonicalPath="/contact">
-  <slot slot="head">
-    <JsonLd
-      title={pageTitle}
-      description={pageDescription}
-      canonicalUrl={`${SITE.url}/contact`}
-      breadcrumbs={breadcrumbs}
-    />
-  </slot>
+<Base title={title} description={description} path={path} schema={schema} ogType="website">
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Helpdesk"
+    title={h1}
+    lead="There is no single SSO ID customer care number. The government runs a RajSSO helpdesk in each district instead. Below is the full list of phone numbers and email addresses, copied from the official helpdesk page."
+  />
 
-  <Breadcrumbs items={breadcrumbs} />
+  <div class="wrap">
+    <article class="prose-guide !max-w-4xl">
+      <Callout tone="ok" title="Try this before calling">
+        <p>Forgot SSO ID: send <span class="kbd">RJ SSO</span> to <span class="kbd">9223166166</span>.</p>
+        <p>Forgot password: send <span class="kbd">RJ SSO PASSWORD</span> to <span class="kbd">9223166166</span>.</p>
+        <p>Both need your registered mobile. More options are on the <a href="/forgot-sso-id/">forgot SSO ID</a> page.</p>
+      </Callout>
 
-  <!-- Contact Header -->
-  <section class="border-b border-[var(--color-hairline)] bg-[var(--color-canvas)] py-12 sm:py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] mb-3">
-        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-        <span>GOVERNMENT DIRECTORY &amp; FEEDBACK</span>
-      </div>
-
-      <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--color-ink)] tracking-tight leading-tight">
-        Contact &amp; Official Support Directory
-      </h1>
-
-      <p class="text-sm sm:text-base text-[var(--color-body)] mt-4 leading-relaxed">
-        Whether you need official account assistance from the state government IT department or wish to suggest an editorial correction to our guide, all contact channels are listed below.
+      <h2 id="district-helpdesk">District-wise RajSSO helpdesk</h2>
+      <p>
+        Source: <a href={OFFICIAL.helpdesk} rel="noopener" target="_blank">sso.rajasthan.gov.in/helpdesk</a>, checked on {SITE.lastCheckedLabel}. Numbers can change, so check that page if one doesn't connect.
       </p>
-    </div>
-  </section>
-
-  <!-- Helpdesk Directory Component -->
-  <section class="py-12 bg-[var(--color-canvas-elevated)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
-      <HelpdeskCard />
-
-      <!-- Official Office Address -->
-      <div class="bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-[var(--radius-md)] p-6 sm:p-8 space-y-3">
-        <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-[var(--radius-sm)] bg-[var(--color-ink)] text-[var(--color-on-primary)] flex items-center justify-center font-bold text-xs">
-            HQ
-          </div>
-          <h2 class="text-base font-semibold text-[var(--color-ink)]">
-            Official State IT Headquarters (DoIT&amp;C)
-          </h2>
-        </div>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] leading-relaxed">
-          Department of Information Technology &amp; Communication (DoIT&amp;C)<br />
-          IT Building, Yojana Bhawan Campus, Tilak Marg, C-Scheme<br />
-          Jaipur, Rajasthan — 302005, India
-        </p>
-        <p class="text-xs text-[var(--color-mute)] font-mono pt-1">
-          Official State Web Portal: <a href="https://doitc.rajasthan.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--color-link)] underline">doitc.rajasthan.gov.in</a>
-        </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">District</th><th scope="col">Phone<span class="sm:hidden"> &amp; email</span></th><th scope="col" class="hidden sm:table-cell">Email</th></tr>
+          </thead>
+          <tbody>
+            {DISTRICT_HELPDESKS.map((d) => (
+              <tr>
+                <td class="font-medium text-ink">{d.district}</td>
+                <td>
+                  <a class="whitespace-nowrap" href={`tel:${d.phone.replace(/-/g, "")}`}>{d.phone}</a>
+                  <a class="mt-1 block text-sm break-all sm:hidden" href={`mailto:${d.email}`}>{d.email}</a>
+                </td>
+                <td class="hidden sm:table-cell"><a href={`mailto:${d.email}`}>{d.email}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
-      <!-- Editorial Feedback Form -->
-      <div class="bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-[var(--radius-md)] p-6 sm:p-8 space-y-4">
-        <div class="space-y-1">
-          <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-            EDITORIAL DESK
-          </span>
-          <h2 class="text-lg font-semibold text-[var(--color-ink)]">
-            Report an Error or Submit Feedback
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--color-body)]">
-            Notice a broken link or a recent change in official government fees? Help us keep this guide accurate for Rajasthan citizens.
-          </p>
-        </div>
+      <h2 id="other">Other official contacts</h2>
+      <ul>
+        <li><strong>RajSSO and email services:</strong> 0141-2925556, helpdesk.email@rajasthan.gov.in (listed on the official page for SSO and government email requests)</li>
+        <li><strong>Rajasthan Sampark (complaints about any government service):</strong> {OFFICIAL.cmHelpline}</li>
+      </ul>
 
-        <form
-          action="https://formspree.io/f/placeholder"
-          method="POST"
-          class="space-y-4 pt-2 text-xs sm:text-sm"
-        >
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="name" class="block font-medium text-[var(--color-ink)] mb-1">Your Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                placeholder="Enter your name"
-                class="w-full px-3 py-2 bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-sm)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-ink)]"
-              />
-            </div>
-            <div>
-              <label for="email" class="block font-medium text-[var(--color-ink)] mb-1">Your Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                placeholder="your.email@example.com"
-                class="w-full px-3 py-2 bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-sm)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-ink)]"
-              />
-            </div>
-          </div>
+      <h2 id="when-you-call">What to have ready when you call</h2>
+      <ul>
+        <li>Your SSOID, if you know it (never your password or OTP)</li>
+        <li>Your Jan Aadhaar number</li>
+        <li>The exact error message, or a screenshot of it</li>
+        <li>The registered mobile number on your account</li>
+      </ul>
+      <p>Call during office hours on working days. Lines are busiest right before job form deadlines.</p>
 
-          <div>
-            <label for="topic" class="block font-medium text-[var(--color-ink)] mb-1">Topic / Guide</label>
-            <select
-              id="topic"
-              name="topic"
-              class="w-full px-3 py-2 bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-sm)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-ink)]"
-            >
-              <option value="general">General Suggestion</option>
-              <option value="login-guide">SSO Login Guide Correction</option>
-              <option value="registration-guide">Registration Guide Correction</option>
-              <option value="recovery-guide">Password Recovery Correction</option>
-              <option value="fee-update">Government Fee / Notification Update</option>
-            </select>
-          </div>
+      <h2 id="this-site">Contact Raj SSO Guide</h2>
+      <p>
+        Found a wrong number or an outdated step on this site? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll check and fix it. We can't help with individual SSO accounts, because we have no access to the government system.
+      </p>
 
-          <div>
-            <label for="message" class="block font-medium text-[var(--color-ink)] mb-1">Message / Detail</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="4"
-              required
-              placeholder="Describe the suggestion or question (Do NOT send passwords or OTPs)..."
-              class="w-full px-3 py-2 bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-sm)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-ink)]"
-            ></textarea>
-          </div>
+      <Faq faqs={faqs} heading="SSO ID helpdesk FAQs" />
+    </article>
+  </div>
 
-          <button
-            type="submit"
-            class="inline-flex items-center justify-center bg-[var(--color-ink)] text-[var(--color-on-primary)] hover:bg-neutral-800 text-xs sm:text-sm font-medium h-10 px-6 rounded-full transition-all cursor-pointer"
-          >
-            Submit Feedback
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-</Layout>
+  <Related current={path} />
+</Base>

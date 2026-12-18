@@ -1,465 +1,200 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import StepGuide from "../components/StepGuide.astro";
-import HelpdeskCard from "../components/HelpdeskCard.astro";
-import FaqAccordion from "../components/FaqAccordion.astro";
-import JsonLd from "../components/JsonLd.astro";
-import { GUIDES } from "../data/guides";
-import { SITE } from "../data/site";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Steps from "../components/Steps.astro";
+import Callout from "../components/Callout.astro";
+import Faq from "../components/Faq.astro";
+import Figure from "../components/Figure.astro";
+import Related from "../components/Related.astro";
+import { OFFICIAL, type Faq as FaqItem } from "../data/site";
+import { graph, article, breadcrumbs, faqPage } from "../data/schema";
 
-const guide = GUIDES["sso-id-login"];
-const breadcrumbs = [{ name: "SSO ID Login", url: `${SITE.url}/sso-id-login` }];
+const path = "/sso-id-login/";
+const title = "SSO ID Login: How to Log In to Rajasthan SSO Portal (2026)";
+const description =
+  "How to do SSO ID login on sso.rajasthan.gov.in: the exact steps, the Meri Pehchaan option, and fixes for wrong password, captcha errors and OTP problems.";
+const h1 = "SSO ID login: how to sign in to the Rajasthan SSO portal";
+
+const crumbs = [
+  { name: "SSO ID", path: "/" },
+  { name: "SSO ID login", path },
+];
+
+const steps = [
+  {
+    title: "Open the official login page",
+    body: `Go to <a href="${OFFICIAL.signin}" rel="noopener" target="_blank">sso.rajasthan.gov.in/signin</a>. Check the address bar before typing anything: the address must end in <strong>rajasthan.gov.in</strong>.`,
+  },
+  {
+    title: "Stay on the Login tab",
+    body: "The box on the right has two tabs, Login and Registration. Login is selected by default. If you only see Registration fields, click Login.",
+  },
+  {
+    title: "Enter your SSO ID",
+    body: `Type your SSOID in the box labelled "Digital Identity (SSOID/ Username)". It is the username you chose when you registered, not your mobile number or Jan Aadhaar number.`,
+  },
+  {
+    title: "Enter your password",
+    body: "Type your password in the Password box. Passwords are case sensitive, so check that Caps Lock is off.",
+  },
+  {
+    title: "Type the captcha",
+    body: "Copy the numbers from the captcha image into the box next to it. If you can't read them, click the refresh icon for a new set, or the speaker icon to hear them.",
+  },
+  {
+    title: "Click Login",
+    body: "Your dashboard opens with the apps available to your account. Click any app, such as Recruitment Portal or e-Mitra, to open it without logging in again.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: "What is the official SSO ID login website?",
+    a: "The login page is sso.rajasthan.gov.in/signin. Do not log in through links in WhatsApp messages, ads or unknown websites. Type the address yourself or use a bookmark.",
+  },
+  {
+    q: "Can I do SSO ID login with my mobile number?",
+    a: "The login box asks for your Digital Identity (SSOID) or username, so use your SSOID. If you don't remember it, send RJ SSO to 9223166166 from your registered mobile and the reply will tell you.",
+  },
+  {
+    q: "What is Meri Pehchaan on the SSO login page?",
+    a: "Below the Login button there is an 'OR' and a Meri Pehchaan button. Meri Pehchaan is the Government of India's national single sign-on. You can use it as another way to sign in instead of typing your SSOID and password.",
+  },
+  {
+    q: "Why does SSO ID login say the captcha is wrong?",
+    a: "Usually the numbers were misread or the captcha changed while you were typing. Click the refresh icon for a new captcha, type it again carefully, and submit straight away.",
+  },
+  {
+    q: "How do government employees log in to SSO?",
+    a: "Government employees use the same page, sso.rajasthan.gov.in/signin, with their own SSOID and password. Their dashboard shows work apps that citizen accounts do not see.",
+  },
+  {
+    q: "Can I log in to SSO ID on my phone?",
+    a: "Yes. The login page opens in Chrome or any other phone browser. The steps are the same as on a computer.",
+  },
+  {
+    q: "The SSO portal is not opening. What should I do?",
+    a: "The portal sometimes shows planned maintenance notices, and it slows down close to big exam form deadlines. Wait a while and try again, try another browser, or try early in the morning when fewer people are online.",
+  },
+];
+
+const schema = graph(
+  article({ path, headline: h1, description, image: "/images/sso-id-login-portal-guide.webp" }),
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+);
 ---
 
-<Layout
-  title={guide.metaTitle}
-  description={guide.metaDescription}
-  canonicalPath="/sso-id-login"
-  type="article"
->
-  <slot slot="head">
-    <JsonLd
-      type="HowTo"
-      title={guide.title}
-      description={guide.metaDescription}
-      canonicalUrl={`${SITE.url}/sso-id-login`}
-      faqs={guide.faqs}
-      howToSteps={guide.steps}
-      breadcrumbs={breadcrumbs}
-    />
-  </slot>
+<Base title={title} description={description} path={path} schema={schema}>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Login guide"
+    title={h1}
+    lead="SSO ID login takes four things: your SSOID, your password, the captcha and the Login button. Below are the exact steps on the official portal, and what to do when one of them fails."
+  >
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href={OFFICIAL.signin} rel="noopener" target="_blank" class="btn btn-primary">
+        Go to sso.rajasthan.gov.in/signin
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+      <a href="/forgot-sso-id/" class="btn btn-ghost">Forgot SSO ID?</a>
+    </div>
+  </PageHero>
 
-  <Breadcrumbs items={breadcrumbs} />
-
-  <!-- Guide Header Band -->
-  <section class="border-b border-[var(--color-hairline)] bg-[var(--color-canvas)] py-12 sm:py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] mb-3">
-        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-        <span>{guide.eyebrow}</span>
-        <span class="text-[var(--color-faint)]">|</span>
-        <span>{SITE.lastVerifiedLabel}</span>
-      </div>
-
-      <h1 class="text-2xl sm:text-4xl font-semibold text-[var(--color-ink)] tracking-tight leading-tight">
-        {guide.title}
-      </h1>
-
-      <p class="text-sm sm:text-base text-[var(--color-body)] mt-4 leading-relaxed">
-        {guide.lead}
+  <div class="wrap">
+    <article class="prose-guide">
+      <h2 id="before">What you need before you log in</h2>
+      <ul>
+        <li>Your <strong>SSOID</strong> (the username you picked when registering)</li>
+        <li>Your <strong>password</strong></li>
+        <li>Your registered mobile nearby, in case you need to recover the ID or password</li>
+      </ul>
+      <p>
+        No SSO ID yet? You have to <a href="/sso-id-registration/">register for a new SSO ID</a> first. It is free and takes a few minutes.
       </p>
 
-      <!-- Official Portal Verification Banner -->
-      <div class="mt-6 p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <div class="space-y-0.5">
-          <span class="font-mono text-[11px] text-[var(--color-mute)] uppercase">Verified Sign-In Endpoint</span>
-          <p class="text-xs sm:text-sm font-mono font-medium text-[var(--color-ink)]">
-            https://sso.rajasthan.gov.in/signin
-          </p>
-        </div>
-        <a
-          href={guide.officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 bg-[var(--color-ink)] text-[var(--color-on-primary)] hover:bg-neutral-800 text-xs sm:text-sm font-medium h-9 px-4 rounded-full transition-all flex-shrink-0"
-        >
-          <span>{guide.officialButtonLabel}</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
+      <h2 id="steps">SSO ID login steps</h2>
+      <Steps steps={steps} />
 
-  <!-- Editorial Section 1: Authentication Architecture & User Categories -->
-  <section class="py-12 bg-[var(--color-canvas)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-          SYSTEM OVERVIEW
-        </span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-          Understanding the Rajasthan Single Sign-On (RajSSO) Architecture
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          The Rajasthan Single Sign-On (RajSSO) portal, engineered and maintained by the Department of Information Technology &amp; Communication (DoIT&amp;C), functions as the digital identity backbone for over 80 million residents across Rajasthan. Before the deployment of RajSSO, citizens were required to remember distinct account credentials for municipal taxes, state examinations, scholarship distributions, and healthcare enrollments. RajSSO unifies these disparate databases into a hardened, centralized authentication framework.
-        </p>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          Under the hood, the RajSSO infrastructure leverages federated identity protocols with secure session tokens, role-based access control (RBAC), and direct database synchronization with the State Resident Data Hub (SRDH) and Jan Aadhaar authority. When you sign in, the authentication server evaluates your identity tier and presents tailored application dashboards corresponding to your verified citizenship, business ownership, or civil service designation.
-        </p>
-      </div>
-
-      <!-- Access Categories Table -->
-      <div>
-        <h3 class="text-base sm:text-lg font-semibold text-[var(--color-ink)] tracking-tight mb-3">
-          RajSSO User Profiles and Access Permissions
-        </h3>
-        <div class="overflow-x-auto border border-[var(--color-hairline)] rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)]">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-[var(--color-hairline)] bg-[var(--color-hairline-soft)] text-[var(--color-ink)] font-mono">
-                <th class="p-3">User Category</th>
-                <th class="p-3">Primary Identifier</th>
-                <th class="p-3">Key Enabled Services</th>
-                <th class="p-3">Security Requirements</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--color-hairline)] text-[var(--color-body)]">
-              <tr>
-                <td class="p-3 font-semibold text-[var(--color-ink)]">Citizen (नागरिक)</td>
-                <td class="p-3">Jan Aadhaar ID / Google ID</td>
-                <td class="p-3">e-Mitra, RPSC/RSSB Recruitment, Scholarships, Chiranjeevi/Ayushman Health, Caste &amp; Domicile Certificates</td>
-                <td class="p-3">Mobile OTP linked to Jan Aadhaar / UIDAI Aadhaar biometric validation</td>
-              </tr>
-              <tr>
-                <td class="p-3 font-semibold text-[var(--color-ink)]">Government Employee (कर्मचारी)</td>
-                <td class="p-3">SIPF Employee ID (RJXX...)</td>
-                <td class="p-3">RajKaj e-Office, PayManager salary slips, IFMS budget allocation, APAR annual performance appraisals</td>
-                <td class="p-3">Govt official mobile authentication, IP restricted access for financial disbursements</td>
-              </tr>
-              <tr>
-                <td class="p-3 font-semibold text-[var(--color-ink)]">Udhyog / Business (उद्योग)</td>
-                <td class="p-3">BRN (16 digits) / Udyog Aadhaar</td>
-                <td class="p-3">Single Window Clearance System, Factory inspection compliance, Trade licensing, State e-Tendering</td>
-                <td class="p-3">Authorized signatory KYC verification, Corporate PAN linkage</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Step-by-Step Procedure with Screenshots -->
-  <section class="py-12 bg-[var(--color-canvas-elevated)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="mb-6">
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight">
-          Step-by-Step Login Instructions
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-mute)] mt-1">
-          Follow these authenticated steps to sign into the official Rajasthan Single Sign-On dashboard without credential lockouts.
-        </p>
-      </div>
-
-      <!-- Visual Login Portal Screenshot 1 -->
-      <figure class="mb-8 border border-[var(--color-hairline)] rounded-[var(--radius-md)] overflow-hidden bg-[var(--color-canvas)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <img
-          src="/images/sso-id-login-portal-guide.webp"
-          alt="Official Rajasthan Single Sign-On SSO ID Login Screen showing Digital Identity and Password Credentials Fields"
-          width="1200"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          class="w-full h-auto object-cover"
-        />
-        <figcaption class="p-3 text-xs text-[var(--color-mute)] border-t border-[var(--color-hairline)] flex items-center justify-between">
-          <span>Official Rajasthan SSO Sign-In Portal Gateway (sso.rajasthan.gov.in)</span>
-          <span class="font-mono text-[11px] text-[var(--color-ink)] font-medium">DoIT&amp;C Endpoint</span>
-        </figcaption>
-      </figure>
-
-      <StepGuide
-        steps={guide.steps}
-        prerequisites={guide.prerequisites}
-        officialUrl={guide.officialUrl}
-        officialLabel={guide.officialButtonLabel}
+      <Figure
+        src="/images/sso-id-login-portal-guide.webp"
+        alt="SSO ID login form on sso.rajasthan.gov.in showing Digital Identity (SSOID/ Username), Password, captcha and the Login button"
+        width={1200}
+        height={600}
+        caption="The login form on the official portal. The left side shows counts of apps and registered identities."
       />
 
-      <!-- Visual Credentials Close-up Screenshot 2 -->
-      <div class="mt-12 pt-8 border-t border-[var(--color-hairline)] space-y-4">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-            INTERFACE VERIFICATION
-          </span>
-          <h3 class="text-lg sm:text-xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-            Understanding the Credential Input Form Elements
-          </h3>
-          <p class="text-xs sm:text-sm text-[var(--color-body)] mt-1">
-            Ensure every field on the sign-in modal is completed accurately to prevent automated IP throttling or account locks.
-          </p>
-        </div>
-
-        <figure class="border border-[var(--color-hairline)] rounded-[var(--radius-md)] overflow-hidden bg-[var(--color-canvas)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <img
-            src="/images/rajasthan-sso-login-credentials-screen.webp"
-            alt="Rajasthan SSO Sign-In Credential Input Screen with SSOID field, Password field, and Security Captcha verification code"
-            width="1200"
-            height="600"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-auto object-cover"
-          />
-          <figcaption class="p-3 text-xs text-[var(--color-mute)] border-t border-[var(--color-hairline)] flex items-center justify-between">
-            <span>Detailed View of SSO Username, Password, and Dynamic 6-Digit Captcha Box</span>
-            <span class="font-mono text-[11px] text-[var(--color-ink)] font-medium">Verified UI</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Editorial Section 2: Post-Login Workspace Navigation -->
-  <section class="py-12 bg-[var(--color-canvas)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-          DASHBOARD TUTORIAL
-        </span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-          Navigating Your Post-Login Workspace: G2C and G2G Portals
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          Once your authentication credentials pass validation, the state portal redirects you to your unified RajSSO home dashboard. For first-time visitors, the grid of dozens of colorful application icons can appear overwhelming. The portal organizes tools into two core classifications:
+      <Callout tone="warn" title="Check the address every time">
+        <p>
+          Fake pages copy the look of the SSO portal to steal passwords. The design proves nothing. Only type your password if the address bar shows <strong>sso.rajasthan.gov.in</strong>.
         </p>
+      </Callout>
+
+      <h2 id="meri-pehchaan">Login with Meri Pehchaan</h2>
+      <p>
+        Under the Login button the page shows "OR" and a Meri Pehchaan button. Meri Pehchaan is the central government's single sign-on service. If you already use it, you can sign in through it instead of typing your SSOID and password. Most people stick with the normal SSOID login.
+      </p>
+
+      <h2 id="problems">SSO ID login problems and fixes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Problem</th><th scope="col">What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Forgot your SSOID</td>
+              <td>Send <span class="kbd">RJ SSO</span> to <span class="kbd">9223166166</span> from your registered mobile. See <a href="/forgot-sso-id/">forgot SSO ID</a> for other ways.</td>
+            </tr>
+            <tr>
+              <td>Password not accepted</td>
+              <td>Check Caps Lock and your keyboard language. Still failing? Send <span class="kbd">RJ SSO PASSWORD</span> to 9223166166 or use <a href={OFFICIAL.forgotPassword} rel="noopener" target="_blank">Forgot Password</a>.</td>
+            </tr>
+            <tr>
+              <td>Captcha keeps failing</td>
+              <td>Click the refresh icon for a new captcha and type it right before you press Login. The speaker icon reads it aloud.</td>
+            </tr>
+            <tr>
+              <td>OTP goes to an old number</td>
+              <td>OTPs go to the mobile linked to your Jan Aadhaar or account. Update the number in Jan Aadhaar (an e-Mitra kiosk can do this), then try again.</td>
+            </tr>
+            <tr>
+              <td>Page won't load or is very slow</td>
+              <td>Look for a maintenance notice on the page. Near big exam deadlines the portal gets crowded; try early morning or late night.</td>
+            </tr>
+            <tr>
+              <td>Logged out or page breaks after login</td>
+              <td>Clear the browser's cookies for rajasthan.gov.in, or open a private/incognito window and log in again.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If none of this works, call the RajSSO helpdesk for your district. The <a href="/contact/">SSO ID helpdesk list</a> has every number.
+      </p>
+
+      <h2 id="after">After you log in</h2>
+      <p>
+        The dashboard shows the apps linked to your account. Use the search box to find one quickly, for example "Recruitment" for job forms. Your profile (top right) is where you can check details such as your mobile number and email.
+      </p>
+      <p>
+        When you finish, click <strong>Logout</strong>. This matters on cyber café and office computers, where the next person could otherwise open your account.
+      </p>
+
+      <h2 id="hindi" lang="hi">SSO ID लॉगिन कैसे करें</h2>
+      <div lang="hi">
+        <ol>
+          <li>sso.rajasthan.gov.in/signin खोलें।</li>
+          <li>"Digital Identity (SSOID/ Username)" में अपनी SSO ID लिखें।</li>
+          <li>पासवर्ड डालें और कैप्चा के अंक भरें।</li>
+          <li>Login बटन दबाएं।</li>
+        </ol>
+        <p>SSO ID भूल गए हैं तो रजिस्टर्ड मोबाइल से <span class="kbd">RJ SSO</span> लिखकर 9223166166 पर भेजें। पासवर्ड के लिए <span class="kbd">RJ SSO PASSWORD</span> भेजें।</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div class="bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-md)] p-5 space-y-2.5">
-          <div class="inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-            <h3 class="text-sm font-semibold text-[var(--color-ink)]">G2C (Government to Citizen) Applications</h3>
-          </div>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            These services are accessible by all registered citizens and job seekers. Primary tiles include:
-          </p>
-          <ul class="text-xs text-[var(--color-body)] space-y-1.5 list-disc pl-4">
-            <li><strong>Recruitment Portal (RPSC &amp; RSSB):</strong> Execute One-Time Registration (OTR), submit examination forms, download admit cards, and review answer keys.</li>
-            <li><strong>Jan Aadhaar Authority:</strong> Access digital family cards, download e-cards, and inspect direct benefit transfers (DBT).</li>
-            <li><strong>e-Mitra Citizen Services:</strong> Apply for Bonafide, Caste, Income, and EWS certificates or pay electricity and water bills.</li>
-            <li><strong>Scholarship (SJE):</strong> Track Post-Matric and CM higher education financial assistance grants.</li>
-          </ul>
-        </div>
+      <Faq faqs={faqs} heading="SSO ID login FAQs" />
+    </article>
+  </div>
 
-        <div class="bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] rounded-[var(--radius-md)] p-5 space-y-2.5">
-          <div class="inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
-            <h3 class="text-sm font-semibold text-[var(--color-ink)]">G2G (Government to Government) Applications</h3>
-          </div>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Reserved exclusively for authenticated state government officers and civil servants. Key modules include:
-          </p>
-          <ul class="text-xs text-[var(--color-body)] space-y-1.5 list-disc pl-4">
-            <li><strong>RajKaj (Electronic Office):</strong> Paperless file drafting, digital e-signatures, file dispatching, and leave tracking.</li>
-            <li><strong>PayManager &amp; PRI PayManager:</strong> Monthly salary preparation, DA increment calculations, and tax declarations.</li>
-            <li><strong>SIPF Portal:</strong> State Insurance, General Provident Fund (GPF) withdrawals, and loan ledgers.</li>
-            <li><strong>IFMS (Integrated Financial Management):</strong> Departmental budgetary allocations and treasury sanction approvals.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-hairline-soft)] border border-[var(--color-hairline)]">
-        <p class="text-xs text-[var(--color-body)] leading-relaxed">
-          <strong>Efficiency Tip:</strong> If an application tile does not appear in your primary view, click the "Clear Preference" or "Active Apps" toggle on the top toolbar. You can also type the first few letters of the service into the quick-search filter bar to launch it instantly without scrolling.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Editorial Section: Multi-Factor Authentication (2FA) Security Layer -->
-  <section class="py-12 bg-[var(--color-canvas-elevated)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-          SECURITY PROTOCOL
-        </span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-          Multi-Factor Authentication (2FA) &amp; Jan Aadhaar OTP Layer
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          To combat automated credential stuffing and phishing attacks against government accounts, the Department of Information Technology &amp; Communication (DoIT&amp;C) implements an intelligent risk-based Multi-Factor Authentication (2FA) layer across the RajSSO platform. While basic sign-ins from trusted home networks may only request username and password, the authentication gateway automatically triggers an SMS One-Time Password (OTP) challenge under specific security conditions:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas)] border border-[var(--color-hairline)] space-y-2">
-          <span class="font-mono text-[11px] text-blue-600 font-semibold uppercase">Trigger 01: New IP Subnet</span>
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">Unrecognized Location or Device</h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Logging in from a new smartphone browser, an out-of-state IP address, or a public cyber cafe initiates an automated OTP dispatch to the citizen's registered Jan Aadhaar phone number.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas)] border border-[var(--color-hairline)] space-y-2">
-          <span class="font-mono text-[11px] text-emerald-800 font-semibold uppercase">Trigger 02: High-Value Actions</span>
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">Profile &amp; Bank Modifications</h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Updating your primary bank account number for scholarship refunds or altering your registered Aadhaar identity requires mandatory biometric or OTP confirmation.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas)] border border-[var(--color-hairline)] space-y-2">
-          <span class="font-mono text-[11px] text-purple-600 font-semibold uppercase">Trigger 03: Administrative Portals</span>
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">Govt Employee Workspaces</h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            State employees logging into financial disbursal modules (IFMS, PayManager treasury systems) are subjected to mandatory two-tier cryptographic OTP authorization.
-          </p>
-        </div>
-      </div>
-
-      <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas)] border border-[var(--color-hairline)]">
-        <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)] mb-1">
-          What to Do if the 2FA Verification SMS is Delayed
-        </h3>
-        <p class="text-xs text-[var(--color-body)] leading-relaxed">
-          The RajSSO OTP gateway delivers messages through the National Informatics Centre (NIC) SMS bridge. During heavy traffic periods (such as the final day of competitive exam submissions), SMS delivery may experience brief routing queues. Wait 60 seconds for the countdown timer to expire before clicking "Resend OTP". Avoid rapidly clicking the resend trigger, as this invalidates earlier codes in transit and generates token mismatch errors.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Editorial Section: Session Management & Idle Timeout Hygiene -->
-  <section class="py-12 bg-[var(--color-canvas)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-          SESSION LIFECYCLE MANAGEMENT
-        </span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-          Handling Idle Timeouts &amp; Multi-Tab Session Conflicts
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          Every active login to RajSSO is governed by a server-side session watchdog designed to protect citizen data if a workstation is abandoned. Understanding how session tokens operate is vital for candidates filling out complex multi-page recruitment forms or e-Mitra certificate requests:
-        </p>
-      </div>
-
-      <div class="space-y-4">
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            The 15-Minute Strict Inactivity Watchdog
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            The portal automatically terminates any active session after 15 consecutive minutes of user inactivity (no mouse movements, clicks, or keystrokes registered by the browser DOM). If you leave an exam application open while searching for scanned certificates, your session will expire silently. When you finally click "Submit", the portal redirects to the login screen and all unsaved form entries are lost. Always click "Save as Draft" after completing each section.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            Multi-Tab Session Collisions and Cross-Contamination
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Never open RajSSO simultaneously in two different tabs of the same web browser to fill forms for different family members. Because browsers store session cookies globally across tabs for a domain, opening a second account in Tab B instantly overwrites the active session token in Tab A. Submitting Tab A afterward will inadvertently submit data under Tab B's identity, resulting in severe registration corruption.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            How to Safely Handle Multiple Simultaneous Applications
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            If you need to process submissions for two different individuals simultaneously (e.g., helping a sibling while managing your own profile), open one session in your primary browser window and the second session inside an entirely separate browser (e.g., Chrome alongside Mozilla Firefox or Microsoft Edge) or within a dedicated Private/Incognito profile window.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Common Login Errors & Fixes -->
-  {guide.commonIssues && (
-    <section class="py-12 bg-[var(--color-canvas-elevated)] border-b border-[var(--color-hairline)]">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="mb-6">
-          <span class="font-mono text-xs uppercase tracking-wider text-amber-900 font-semibold">
-            DIAGNOSTIC PROTOCOLS
-          </span>
-          <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-            In-Depth Troubleshooting for SSO Login Failures
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--color-body)] mt-1">
-            Step-by-step diagnostic solutions for password mismatches, server timeouts, and browser session expiry.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {guide.commonIssues.map((issue) => (
-            <div class="bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-[var(--radius-md)] p-5 space-y-2 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                <h3 class="text-sm font-semibold text-[var(--color-ink)]">{issue.title}</h3>
-              </div>
-              <p class="text-xs text-[var(--color-body)] leading-relaxed">{issue.solution}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Editorial Section 3: Cyber Cafe & Public Terminal Security -->
-  <section class="py-12 bg-[var(--color-canvas)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-wider text-[var(--color-mute)] font-semibold">
-          SECURITY &amp; DATA PRIVACY
-        </span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-tight mt-1">
-          Cyber Cafe &amp; Shared Computer Security Guidelines
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-body)] mt-3 leading-relaxed">
-          Millions of applicants across Rajasthan log in to RajSSO from public kiosks, university libraries, or commercial cyber cafes to complete exam forms or print admit cards. Shared workstations represent the single highest vector for credential theft and unauthorized profile tampering. Adhere strictly to these five operational security mandates whenever accessing your account outside personal devices:
-        </p>
-      </div>
-
-      <div class="space-y-4">
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            1. Always Operate in Private Browsing / Incognito Mode
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Press <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-hairline-soft)] border border-[var(--color-hairline)] font-mono text-[11px]">Ctrl + Shift + N</kbd> (Chrome/Edge) or <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-hairline-soft)] border border-[var(--color-hairline)] font-mono text-[11px]">Ctrl + Shift + P</kbd> (Firefox) to spawn a clean session window. Incognito mode ensures session cookies, autofill records, and cached credentials are automatically purged the moment you close the window.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            2. Never Accept "Save Password" or "Remember Credentials" Prompts
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Public web browsers frequently display popups asking to save login credentials for subsequent visits. Always click "Never" or "Don't Save". If you accidentally save your password, anyone sitting at that terminal next can open RajSSO and manipulate your application data.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            3. Execute the Explicit Two-Step Logout Procedure
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Closing the browser window does not necessarily invalidate server-side session cookies. Always click your profile avatar at the top right of the dashboard and select "Logout". Wait until the screen reloads back to the official login gateway before walking away from the computer.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            4. Scrub Downloaded PDF Documents and Clear Temporary Storage
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            When you print an RPSC admit card, exam receipt, or Jan Aadhaar certificate, the PDF is permanently stored in the public workstation's "Downloads" folder. Open the file explorer, locate the downloaded files containing your personal Aadhaar, family details, and roll numbers, and permanently delete them (<kbd class="px-1.5 py-0.5 rounded bg-[var(--color-hairline-soft)] border border-[var(--color-hairline)] font-mono text-[11px]">Shift + Delete</kbd>).
-          </p>
-        </div>
-
-        <div class="p-4 rounded-[var(--radius-md)] bg-[var(--color-canvas-elevated)] border border-[var(--color-hairline)] space-y-1.5">
-          <h3 class="text-xs sm:text-sm font-semibold text-[var(--color-ink)]">
-            5. Beware of Keylogger Software and Fake Hardware Plugs
-          </h3>
-          <p class="text-xs text-[var(--color-body)] leading-relaxed">
-            Visually inspect the back of the computer tower to ensure no unauthorized USB hardware dongles are connected between the keyboard cable and the port. If you suspect any anomalies, change your SSO password immediately from your personal smartphone using mobile data.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Helpdesk Support Component -->
-  <section class="py-12 bg-[var(--color-canvas-elevated)] border-b border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <HelpdeskCard />
-    </div>
-  </section>
-
-  <!-- FAQ Accordion -->
-  <FaqAccordion
-    faqs={guide.faqs}
-    title="SSO Login Questions & Answers"
-    subtitle="Verified answers to common queries regarding login credentials, mobile access, session errors, and security."
-  />
-</Layout>
+  <Related current={path} />
+</Base>

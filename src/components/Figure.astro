@@ -1,0 +1,24 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  eager?: boolean;
+}
+const { src, alt, width, height, caption, eager = false } = Astro.props;
+---
+
+<figure class="my-8">
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    class="h-auto w-full rounded-xl border border-line bg-card"
+  />
+  <figcaption class="mt-2 text-sm text-mute">{caption}</figcaption>
+</figure>

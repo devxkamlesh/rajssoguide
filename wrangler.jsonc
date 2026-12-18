@@ -1,12 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Same Worker name as before, so the rajssoidguide.in custom domain keeps working.
   "name": "rajssoguide",
   "account_id": "064c0a80defbead6b29c2c0399dc57da",
-  "compatibility_date": "2026-09-17",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist/client",
-    "not_found_handling": "404-page"
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
   },
   "observability": {
     "logs": {

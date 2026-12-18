@@ -1,76 +1,92 @@
-export interface NavLink {
-  label: string;
-  href: string;
-  isExternal?: boolean;
-}
-
 export const SITE = {
-  name: "SSO ID Guide",
-  shortName: "RajSSO Guide",
-  domain: "rajssoidguide.in",
+  name: "Raj SSO Guide",
   url: "https://rajssoidguide.in",
-  titleTemplate: "%s — SSO ID Rajasthan",
-  defaultTitle: "SSO ID Rajasthan 2026 — SSO Portal, SSO ID Login & Registration",
-  defaultDescription:
-    "Complete independent guide to SSO ID Rajasthan (sso.rajasthan.gov.in). Learn step-by-step SSO ID login, online registration, password recovery, Jan Aadhaar e-KYC, and 100+ portal services.",
-  officialPortalUrl: "https://sso.rajasthan.gov.in",
-  officialLoginUrl: "https://sso.rajasthan.gov.in/signin",
-  officialRegisterUrl: "https://sso.rajasthan.gov.in/register",
-  officialForgotUrl: "https://sso.rajasthan.gov.in/forgotsd",
-  officialEmitraUrl: "https://emitra.rajasthan.gov.in",
-  lastUpdated: "2026-09-16",
-  lastVerifiedLabel: "Verified September 16, 2026",
-  
+  domain: "rajssoidguide.in",
+  locale: "en_IN",
+  // Date the steps below were last checked against sso.rajasthan.gov.in.
+  lastChecked: "2026-12-18",
+  lastCheckedLabel: "18 December 2026",
+  ogImage: "/images/og-sso-id-guide.png",
   author: {
     name: "Kamlesh Choudhary",
-    title: "Lead Digital Identity Researcher & Web Developer",
     url: "https://devxkamlesh.com",
   },
-
-  support: {
-    helplineTollFree: "1800 180 6127",
-    generalHelpline: "0141-5153222",
-    generalHelplineAlt: "0141-2925554",
-    cmHelpline: "181",
-    email: "helpdesk.sso@rajasthan.gov.in",
-    hours: "Monday – Friday, 10:00 AM – 6:00 PM IST",
-    smsNumber: "9223166166",
-    smsFormat: "RJ SSO",
-  },
-
-  disclaimer:
-    "RajSSO Guide (rajssoidguide.in) is an independent public information portal created to simplify digital governance navigation. We are NOT affiliated with, authorized by, or associated with the Government of Rajasthan or DoIT&C. All official logins, registrations, and personal documents must be processed directly on the official state portal at sso.rajasthan.gov.in.",
+  email: "editorial@rajssoidguide.in",
 };
 
-export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Login Guide", href: "/sso-id-login" },
-  { label: "Registration", href: "/sso-id-registration" },
-  { label: "Password Recovery", href: "/forgot-sso-id" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+/** Official pages on the government portal. Every guide links to these. */
+export const OFFICIAL = {
+  portal: "https://sso.rajasthan.gov.in/",
+  signin: "https://sso.rajasthan.gov.in/signin",
+  register: "https://sso.rajasthan.gov.in/register",
+  forgotId: "https://sso.rajasthan.gov.in/forgotsd",
+  forgotPassword: "https://sso.rajasthan.gov.in/forgot",
+  helpdesk: "https://sso.rajasthan.gov.in/helpdesk",
+  emitra: "https://emitra.rajasthan.gov.in/",
+  janAadhaar: "https://janaadhaar.rajasthan.gov.in/",
+  smsNumber: "9223166166",
+  smsId: "RJ SSO",
+  smsPassword: "RJ SSO PASSWORD",
+  cmHelpline: "181",
+};
+
+export const NAV = [
+  { label: "SSO ID", href: "/" },
+  { label: "SSO ID Login", href: "/sso-id-login/" },
+  { label: "Registration", href: "/sso-id-registration/" },
+  { label: "Forgot SSO ID", href: "/forgot-sso-id/" },
+  { label: "Helpdesk", href: "/contact/" },
 ];
 
-export const FOOTER_LINKS = {
-  guides: [
-    { label: "SSO ID Login Guide", href: "/sso-id-login" },
-    { label: "SSO Registration (Citizen/Govt)", href: "/sso-id-registration" },
-    { label: "Forgot SSO ID & Password", href: "/forgot-sso-id" },
-    { label: "Jan Aadhaar Update via SSO", href: "/#jan-aadhaar-update" },
-    { label: "Merge Duplicate SSO IDs", href: "/#merge-duplicate-sso" },
-    { label: "OTR Recruitment Registration", href: "/#recruitment-otr" },
-  ],
-  official: [
-    { label: "SSO Rajasthan Portal", href: "https://sso.rajasthan.gov.in", isExternal: true },
-    { label: "Official Sign-In Page", href: "https://sso.rajasthan.gov.in/signin", isExternal: true },
-    { label: "Official Registration", href: "https://sso.rajasthan.gov.in/register", isExternal: true },
-    { label: "e-Mitra Rajasthan", href: "https://emitra.rajasthan.gov.in", isExternal: true },
-    { label: "Jan Aadhaar Yojana", href: "https://janaadhaar.rajasthan.gov.in", isExternal: true },
-  ],
-  company: [
-    { label: "About This Guide", href: "/about" },
-    { label: "Official Helpdesk & Support", href: "/contact" },
-    { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms of Service", href: "/terms-of-service" },
-  ],
-};
+export const DISCLAIMER =
+  "Raj SSO Guide is an independent help site. It is not run by, or connected to, the Government of Rajasthan or DoIT&C. We never ask for your SSO ID, password or OTP. Log in and register only on sso.rajasthan.gov.in.";
+
+/**
+ * District RajSSO helpdesks, copied from the official list at
+ * https://sso.rajasthan.gov.in/helpdesk (checked 18 December 2026).
+ */
+export const DISTRICT_HELPDESKS: { district: string; phone: string; email: string }[] = [
+  { district: "Ajmer", phone: "0141-2929201", email: "sso.ajmer@rajasthan.gov.in" },
+  { district: "Alwar", phone: "0141-2929202", email: "sso.alw@rajasthan.gov.in" },
+  { district: "Balotra", phone: "0141-2929203", email: "sso.balotra@rajasthan.gov.in" },
+  { district: "Banswara", phone: "0141-2929204", email: "sso.banswara@rajasthan.gov.in" },
+  { district: "Baran", phone: "0141-2929205", email: "sso.baran@rajasthan.gov.in" },
+  { district: "Barmer", phone: "0141-2929206", email: "sso.barmer@rajasthan.gov.in" },
+  { district: "Beawar", phone: "0141-2929207", email: "sso.beawar@rajasthan.gov.in" },
+  { district: "Bharatpur", phone: "0141-2929208", email: "sso.bharatp@rajasthan.gov.in" },
+  { district: "Bhilwara", phone: "0141-2929209", email: "sso.bhilwara@rajasthan.gov.in" },
+  { district: "Bikaner", phone: "0141-2929210", email: "sso.bikaner@rajasthan.gov.in" },
+  { district: "Bundi", phone: "0141-2929211", email: "sso.bundi@rajasthan.gov.in" },
+  { district: "Chittorgarh", phone: "0141-2929212", email: "sso.chittor@rajasthan.gov.in" },
+  { district: "Churu", phone: "0141-2929213", email: "sso.churu@rajasthan.gov.in" },
+  { district: "Dausa", phone: "0141-2929214", email: "sso.dausa@rajasthan.gov.in" },
+  { district: "Deeg", phone: "0141-2929216", email: "sso.deeg@rajasthan.gov.in" },
+  { district: "Dholpur", phone: "0141-2929217", email: "sso.dholpur@rajasthan.gov.in" },
+  { district: "Didwana-Kuchaman", phone: "0141-2929215", email: "sso.dk@rajasthan.gov.in" },
+  { district: "Dungarpur", phone: "0141-2929218", email: "sso.dungarp@rajasthan.gov.in" },
+  { district: "Hanumangarh", phone: "0141-2929219", email: "sso.hanumang@rajasthan.gov.in" },
+  { district: "Jaipur", phone: "0141-2928239", email: "sso.jaipur@rajasthan.gov.in" },
+  { district: "Jaisalmer", phone: "0141-2929220", email: "sso.jaisalm@rajasthan.gov.in" },
+  { district: "Jalore", phone: "02973-64027", email: "sso.jalore@rajasthan.gov.in" },
+  { district: "Jhalawar", phone: "0141-2929222", email: "sso.jhalawar@rajasthan.gov.in" },
+  { district: "Jhunjhunu", phone: "0141-2929223", email: "sso.jhunjhun@rajasthan.gov.in" },
+  { district: "Jodhpur", phone: "0141-2929224", email: "sso.jodhpur@rajasthan.gov.in" },
+  { district: "Karauli", phone: "0141-2929225", email: "sso.karauli@rajasthan.gov.in" },
+  { district: "Khairthal-Tijara", phone: "0141-2929226", email: "sso.khairthal@rajasthan.gov.in" },
+  { district: "Kota", phone: "0141-2929227", email: "sso.kota@rajasthan.gov.in" },
+  { district: "Kotputli-Behror", phone: "0141-2929228", email: "sso.kotputli.b@rajasthan.gov.in" },
+  { district: "Nagaur", phone: "0141-2929229", email: "sso.nagaur@rajasthan.gov.in" },
+  { district: "Pali", phone: "0141-2929230", email: "sso.pali@rajasthan.gov.in" },
+  { district: "Phalodi", phone: "0141-2929231", email: "sso.phalodi@rajasthan.gov.in" },
+  { district: "Pratapgarh", phone: "0141-2929232", email: "sso.pratapg@rajasthan.gov.in" },
+  { district: "Rajsamand", phone: "0141-2929233", email: "sso.rajsaman@rajasthan.gov.in" },
+  { district: "Salumbar", phone: "0141-2929234", email: "sso.salumbar@rajasthan.gov.in" },
+  { district: "Sawai Madhopur", phone: "0141-2929238", email: "sso.sawaim@rajasthan.gov.in" },
+  { district: "Sikar", phone: "0141-2929235", email: "sso.sikar@rajasthan.gov.in" },
+  { district: "Sirohi", phone: "0141-2929236", email: "sso.sirohi@rajasthan.gov.in" },
+  { district: "Sri Ganganagar", phone: "0141-2929237", email: "sso.gangan@rajasthan.gov.in" },
+  { district: "Tonk", phone: "0141-2929239", email: "sso.tonk@rajasthan.gov.in" },
+  { district: "Udaipur", phone: "0141-2929240", email: "sso.udaipur@rajasthan.gov.in" },
+];
+
+export type Faq = { q: string; a: string };

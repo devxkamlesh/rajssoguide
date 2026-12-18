@@ -1,76 +1,100 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #fafafa;
-  --color-canvas-elevated: #ffffff;
-  --color-ink: #171717;
-  --color-on-primary: #ffffff;
-  --color-body: #374151;
-  --color-mute: #4b5563;
-  --color-faint: #6b7280;
-  --color-hairline: #e5e7eb;
-  --color-hairline-soft: #f3f4f6;
-  --color-link: #0969da;
-  --color-link-deep: #0550ae;
-  --color-link-soft: #dbeafe;
-  --color-error: #dc2626;
-  --color-error-deep: #b91c1c;
-  --color-warning: #d97706;
-  --color-warning-soft: #fef3c7;
-  --color-warning-deep: #92400e;
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --color-cyan: #50e3c2;
-  --color-violet: #7928ca;
-  --color-magenta: #eb367f;
-  --color-pink: #ff0080;
-  --color-amber: #f9cb28;
-  --color-develop-start: #007cf0;
-  --color-develop-end: #00dfd8;
+  --color-ink: #14213d;
+  --color-body: #3d4a5c;
+  --color-mute: #667085;
+  --color-line: #e4e7ec;
+  --color-paper: #fbfaf7;
+  --color-card: #ffffff;
 
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-brand: #1d3f8f;
+  --color-brand-deep: #142e6b;
+  --color-brand-soft: #e8eefb;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 100px;
+  --color-saffron: #e8640c;
+  --color-saffron-soft: #fff1e6;
+
+  --color-ok: #0f7a4a;
+  --color-ok-soft: #e7f6ee;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fff6e0;
 }
 
-/* Base resets & typography per DESIGN.md */
-html {
-  background-color: var(--color-canvas);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-body font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--color-canvas);
-  color: var(--color-body);
-  line-height: 1.6;
-}
-
-/* Mesh gradient hero background per DESIGN.md */
-.mesh-gradient {
-  background-image: 
-    radial-gradient(at 15% 20%, rgba(0, 124, 240, 0.14) 0px, transparent 50%),
-    radial-gradient(at 85% 15%, rgba(121, 40, 202, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 60%, rgba(235, 54, 127, 0.08) 0px, transparent 50%),
-    radial-gradient(at 80% 80%, rgba(249, 203, 40, 0.10) 0px, transparent 50%),
-    radial-gradient(at 20% 85%, rgba(80, 227, 194, 0.12) 0px, transparent 50%);
-}
-
-/* Tracking utility tokens matching DESIGN.md */
-.tracking-tight-display {
-  letter-spacing: -2.4px;
-}
-.tracking-tight-heading {
-  letter-spacing: -1.28px;
-}
-.tracking-tight-subhead {
-  letter-spacing: -0.4px;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+  .prose-guide {
+    @apply max-w-3xl text-[1.0625rem] leading-8;
+  }
+  .prose-guide h2 {
+    @apply mt-14 mb-4 text-2xl font-bold tracking-tight sm:text-[1.75rem];
+  }
+  .prose-guide h3 {
+    @apply mt-8 mb-2 text-lg font-semibold;
+  }
+  .prose-guide p {
+    @apply my-4;
+  }
+  .prose-guide ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+  .prose-guide ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+  .prose-guide a:not(.btn) {
+    @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand;
+  }
+  .prose-guide strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-guide code,
+  .kbd {
+    @apply rounded-md border border-line bg-card px-1.5 py-0.5 font-mono text-[0.9em] font-semibold text-ink;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold no-underline transition-colors;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-deep;
+  }
+  .btn-ghost {
+    @apply border border-line bg-card text-ink hover:border-brand hover:text-brand;
+  }
+  .table-wrap {
+    @apply my-6 overflow-x-auto rounded-xl border border-line bg-card;
+  }
+  .table-wrap table {
+    @apply w-full border-collapse text-left text-[0.95rem];
+  }
+  .table-wrap th {
+    @apply bg-brand-soft px-4 py-3 font-semibold text-ink;
+  }
+  .table-wrap td {
+    @apply border-t border-line px-4 py-3 align-top;
+  }
 }

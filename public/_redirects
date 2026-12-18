@@ -1,54 +1,68 @@
-# Exact guide redirects from old /en and /hi locale prefixes
-/en/sso-id-login /sso-id-login 301
-/hi/sso-id-login /sso-id-login 301
-/en/sso-id-registration /sso-id-registration 301
-/hi/sso-id-registration /sso-id-registration 301
-/en/forgot-sso-id /forgot-sso-id 301
-/hi/forgot-sso-id /forgot-sso-id 301
+# Old /en and /hi locale URLs
+/en/sso-id-login /sso-id-login/ 301
+/en/sso-id-login/ /sso-id-login/ 301
+/hi/sso-id-login /sso-id-login/ 301
+/hi/sso-id-login/ /sso-id-login/ 301
+/en/sso-id-registration /sso-id-registration/ 301
+/en/sso-id-registration/ /sso-id-registration/ 301
+/hi/sso-id-registration /sso-id-registration/ 301
+/hi/sso-id-registration/ /sso-id-registration/ 301
+/en/forgot-sso-id /forgot-sso-id/ 301
+/en/forgot-sso-id/ /forgot-sso-id/ 301
+/hi/forgot-sso-id /forgot-sso-id/ 301
+/hi/forgot-sso-id/ /forgot-sso-id/ 301
+/en/about /about/ 301
+/en/about/ /about/ 301
+/hi/about /about/ 301
+/hi/about/ /about/ 301
+/en/contact /contact/ 301
+/en/contact/ /contact/ 301
+/hi/contact /contact/ 301
+/hi/contact/ /contact/ 301
+/en/privacy-policy /privacy-policy/ 301
+/en/privacy-policy/ /privacy-policy/ 301
+/hi/privacy-policy /privacy-policy/ 301
+/hi/privacy-policy/ /privacy-policy/ 301
+/en/terms-of-service /terms-of-service/ 301
+/en/terms-of-service/ /terms-of-service/ 301
+/hi/terms-of-service /terms-of-service/ 301
+/hi/terms-of-service/ /terms-of-service/ 301
 
-# Static utility pages
-/en/about /about 301
-/hi/about /about 301
-/en/contact /contact 301
-/hi/contact /contact 301
-/en/privacy-policy /privacy-policy 301
-/hi/privacy-policy /privacy-policy 301
-/en/terms-of-service /terms-of-service 301
-/hi/terms-of-service /terms-of-service 301
-
-# Dropped low-value guide pages permanently redirected to relevant home sections
-/merge-sso-id /#merge-duplicate-sso 301
-/en/merge-sso-id /#merge-duplicate-sso 301
-/hi/merge-sso-id /#merge-duplicate-sso 301
-/sso-id-helpdesk /contact 301
-/en/sso-id-helpdesk /contact 301
-/hi/sso-id-helpdesk /contact 301
+# Retired pages
+/merge-sso-id / 301
+/merge-sso-id/ / 301
+/sso-id-helpdesk /contact/ 301
+/sso-id-helpdesk/ /contact/ 301
 /sso-id-portal / 301
-/en/sso-id-portal / 301
-/hi/sso-id-portal / 301
-/sso-id-password-change /forgot-sso-id 301
-/en/sso-id-password-change /forgot-sso-id 301
-/hi/sso-id-password-change /forgot-sso-id 301
+/sso-id-portal/ / 301
+/sso-id-password-change /forgot-sso-id/ 301
+/sso-id-password-change/ /forgot-sso-id/ 301
 /emitra-sso-id / 301
-/en/emitra-sso-id / 301
-/hi/emitra-sso-id / 301
+/emitra-sso-id/ / 301
 
-# Competitor URL aliases (from ssoidguide.com URL structure)
-/login /sso-id-login 301
-/login/ /sso-id-login 301
-/register /sso-id-registration 301
-/register/ /sso-id-registration 301
-/forgot-sso-id-password /forgot-sso-id 301
-/forgot-sso-id-password/ /forgot-sso-id 301
-/contact-us /contact 301
-/contact-us/ /contact 301
-/about-us /about 301
-/about-us/ /about 301
+# Common aliases
+/login /sso-id-login/ 301
+/login/ /sso-id-login/ 301
+/register /sso-id-registration/ 301
+/register/ /sso-id-registration/ 301
+/forgot-sso-id-password /forgot-sso-id/ 301
+/forgot-sso-id-password/ /forgot-sso-id/ 301
+/contact-us /contact/ 301
+/contact-us/ /contact/ 301
+/about-us /about/ 301
+/about-us/ /about/ 301
 
-# Root locale redirects
+# Anything else under the old locale prefixes
 /en / 301
+/en/ / 301
 /hi / 301
-
-# Wildcard catch-all for any remaining indexed locale URLs
+/hi/ / 301
 /en/* / 301
 /hi/* / 301
+
+# Images from the old site
+/images/rajasthan-sso-login-credentials-screen.webp /images/sso-id-login-portal-guide.webp 301
+/images/rajasthan-sso-registration-options-screen.webp /images/sso-id-registration-portal-guide.webp 301
+/images/rajasthan-sso-portal-overview.webp /images/og-sso-id-guide.png 301
+/images/sso-password-recovery-aadhaar-vid.webp /images/forgot-sso-id-recovery-portal.webp 301
+/images/sso-password-recovery-email-otp.webp /images/sso-password-recovery-mobile-otp.webp 301
